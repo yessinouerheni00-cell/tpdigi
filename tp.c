@@ -5,6 +5,13 @@ int somme(int a,int b){
     
 return s;
 }
+int division(int a, int b) {
+    if (b == 0) {
+        printf("Error: division by zero\n");
+        return 0;
+    }
+    return a / b;
+}
 
 int main (){
 
@@ -22,8 +29,9 @@ int main (){
     {
         res=somme(a,b);
     }
-    
-     
+    if (sy == '/') {
+    res = division(a, b);
+    }
     printf("la resultat est %d",res);
     return 0;
 }
