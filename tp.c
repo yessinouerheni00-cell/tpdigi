@@ -32,40 +32,61 @@ int main (){
 
     int a,b;
 
-    a=5;
-    b=3;
+    printf("Donner A :\n");
+    scanf("%d",&a);
+
+
+    printf("Donner B :\n");
+    scanf("%d",&b);
+
     int sy;
     int res=0;
 
-    printf("1. Somme\n");
-    printf("2. Soustraction\n");
-    printf("3. Division\n");
-    printf("4. Puissance\n");
+    do {
+        printf("\n1. Somme\n");
+        printf("2. Soustraction\n");
+        printf("3. Division\n");
+        printf("4. Puissance\n");
+        printf("0. Quitter\n");
 
-    printf("Donner votre choix: ");
-    scanf("%d",&sy);
+        printf("Donner votre choix: ");
 
-    switch(sy){
-        case 1:
-            res=somme(a,b);
-            break;
-
-        case 2:
-            res=sub(a,b);
-            break;
-
-        case 3:
-            res=division(a,b);
-            break;
-
-        case 4:
-            res=power(a,b);
-            break;
-
-        default:
-            printf("choix invalide");
+        if (scanf("%d", &sy) != 1) {
+            printf("Entree invalide\n");
             return 0;
-    }
+        }
+
+        switch(sy){
+            case 1:
+                res=somme(a,b);
+                printf("Le resultat est %d\n",res);
+                break;
+
+            case 2:
+                res=sub(a,b);
+                printf("Le resultat est %d\n",res);
+                break;
+
+            case 3:
+                res=division(a,b);
+                if (b != 0)
+                    printf("Le resultat est %d\n",res);
+                break;
+
+            case 4:
+                res=power(a,b);
+                printf("Le resultat est %d\n",res);
+                break;
+
+            case 0:
+                printf("bye bye!\n");
+                break;
+
+            default:
+                printf("Choix invalide\n");
+        }
+
+    } while(sy != 0);
 
     printf("Le resultat est %d",res);
     return 0;
